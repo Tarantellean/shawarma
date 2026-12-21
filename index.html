@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОГОНЬ &amp; ЛАВАШ — шаурмечная в Санкт-Петербурге</title>
+  <style>
+    :root {
+      --bg: #120e0c;
+      --surface: #1d1613;
+      --surface-2: #281f1b;
+      --text: #f7efe8;
+      --muted: #c8b8ab;
+      --accent: #ff6b2b;
+      --accent-2: #ffb347;
+      --border: rgba(255, 255, 255, 0.12);
+      --ok: #38c172;
+      --err: #ff5c5c;
+      --radius: 16px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255, 107, 43, 0.18), transparent 40%),
+        radial-gradient(circle at 15% 30%, rgba(255, 179, 71, 0.1), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(18, 14, 12, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+    }
+
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--text);
+      outline: none;
+    }
+
+    .burger {
+      display: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 107, 43, 0.16);
+      border: 1px solid rgba(255, 107, 43, 0.4);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #19110c;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .hero-art {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Gallery & Menu Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-media {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-media svg {
+      width: 100%;
+      height: 100%;
+      max-height: 140px;
+    }
+
+    .item-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .price {
+      color: var(--accent-2);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Form */
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 640px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .status {
+      min-height: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.err {
+      color: var(--err);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 24px;
+      background: rgba(15, 11, 9, 0.7);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contacts a {
+      color: var(--accent-2);
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+    }
+
+    .socials svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .burger {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 68px;
+        flex-direction: column;
+        gap: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      nav li {
+        width: 100%;
+        border-top: 1px solid var(--border);
+      }
+
+      nav a {
+        display: block;
+        padding: 14px 20px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#281f1b" stroke="#ff6b2b" stroke-width="2" />
+          <path d="M20 9c4 5 7 9 7 14a7 7 0 0 1-14 0c0-3 2-6 4-8 0 3 2 4 3 4 0-3 0-6 0-10Z" fill="#ff6b2b" />
+        </svg>
+        <span>ОГОНЬ &amp; ЛАВАШ</span>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          ☰
+        </button>
+        <ul id="navMenu">
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#gallery">Меню и галерея</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Санкт-Петербург • Ежедневно 10:00–23:00</span>
+          <h1>Шаурма на углях и хрустящий лаваш без компромиссов</h1>
+          <p>
+            Готовим с акцентом на баланс соусов, свежие овощи и плотную скрутку, которая не разваливается по дороге.
+          </p>
+          <a class="btn" href="#gallery">Смотреть позиции</a>
+        </div>
+
+        <div class="hero-art">
+          <svg viewBox="0 0 220 220" role="img" aria-label="Эмблема шаурмечной ОГОНЬ и ЛАВАШ">
+            <defs>
+              <linearGradient id="flameGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffb347" />
+                <stop offset="100%" stop-color="#ff6b2b" />
+              </linearGradient>
+            </defs>
+            <rect x="18" y="18" width="184" height="184" rx="36" fill="#281f1b" stroke="#ff6b2b" stroke-width="2" />
+            <path d="M62 152 L148 56 L168 74 L82 170 Z" fill="#e8cfa2" />
+            <path d="M110 38 C132 68 152 92 152 124 A42 42 0 1 1 68 124 C68 100 84 82 96 66 C98 82 106 88 112 88 C115 72 113 54 110 38 Z" fill="url(#flameGrad)" opacity="0.92" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>О нас</h2>
+        <div class="card">
+          <p>
+            «ОГОНЬ &amp; ЛАВАШ» — небольшая городская шаурмечная для тех, кто ценит предсказуемое качество и честный объём. Мы маринуем мясо партиями, режем хрустящие огурцы и томаты перед сменой, а соусы собираем сами — чесночный на мягкой сметанной базе, томатный с копчёной паприкой и острый перечный для любителей погорячее.
+          </p>
+          <p>
+            Каждую порцию мы прогреваем на гриле до лёгкой корочки, чтобы лаваш оставался упругим даже после поездки в метро. Забегайте на быстрый обед между парами, после смены или берите сет на компанию — без ожидания и лишнего пафоса.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <h2>Меню и галерея</h2>
+        <div class="gallery-grid">
+          <article class="item-card">
+            <div class="item-media">
+              <!-- Замените SVG на <img src="photo-1.jpg" alt="Классическая шаурма"> для оригинального фото -->
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <rect x="20" y="25" width="160" height="60" rx="28" fill="#e5c593" />
+                <path d="M36 55 H164" stroke="#ff6b2b" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 10" />
+              </svg>
+            </div>
+            <div class="item-body">
+              <div class="item-top">
+                <h3 class="item-title">Классическая на углях</h3>
+                <span class="price">320 ₽</span>
+              </div>
+              <p class="item-desc">Курица гриль, свежие овощи, фирменный чесночный соус и тонкий лаваш.</p>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-media">
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <rect x="20" y="25" width="160" height="60" rx="28" fill="#d9a86c" />
+                <circle cx="80" cy="55" r="14" fill="#ff6b2b" />
+                <circle cx="120" cy="55" r="14" fill="#ffb347" />
+              </svg>
+            </div>
+            <div class="item-body">
+              <div class="item-top">
+                <h3 class="item-title">Острый огонь</h3>
+                <span class="price">350 ₽</span>
+              </div>
+              <p class="item-desc">Халапеньо, перечный соус, маринованный лук и двойная прожарка на гриле.</p>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-media">
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <rect x="26" y="20" width="148" height="70" rx="16" fill="#3a2c25" stroke="#ffb347" stroke-width="2" />
+                <path d="M52 55 L148 55" stroke="#38c172" stroke-width="12" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="item-body">
+              <div class="item-top">
+                <h3 class="item-title">Сырная в лаваше</h3>
+                <span class="price">360 ₽</span>
+              </div>
+              <p class="item-desc">Тянущийся моцарелла-микс, нежное мясо и сливочно-травяной соус.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <h2>Обратная связь и контакты</h2>
+        <div class="card">
+          <form id="feedbackForm" novalidate>
+            <label>
+              Имя
+              <input type="text" id="nameInput" name="name" placeholder="Например, Слава" required />
+            </label>
+            <label>
+              Email
+              <input type="email" id="emailInput" name="email" placeholder="student@guap.ru" required />
+            </label>
+            <label>
+              Сообщение
+              <textarea id="messageInput" name="message" rows="4" placeholder="Ваш отзыв, вопрос или заказ на группу" required></textarea>
+            </label>
+            <button class="btn" type="submit">Отправить сообщение</button>
+            <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>© 2026 ОГОНЬ &amp; ЛАВАШ</strong>
+        <div class="contacts">
+          <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+          <a href="mailto:hello@ogon-lavash.ru">hello@ogon-lavash.ru</a>
+        </div>
+      </div>
+
+      <div class="socials" aria-label="Социальные сети">
+        <a href="https://t.me/ogon_lavash_spb" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23.5 5c.3-1.2-.4-1.8-2-1.5Z" />
+          </svg>
+        </a>
+        <a href="https://vk.com/ogon_lavash_spb" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.8 18.5h1.2s.4 0 .6-.2c.2-.2.2-.6.2-.6s0-1.9.8-2.2c.8-.3 1.9 1.8 3 2.6.8.6 1.5.5 1.5.5h3s1.6-.1.8-1.4c-.1-.1-.5-1-2.3-2.7-1.9-1.8-1.6-1.5.7-4.6 1.4-1.9 2-3 1.8-3.5-.2-.5-1.3-.4-1.3-.4h-3.4s-.3 0-.5.1c-.2.1-.3.4-.3.4s-.5 1.4-1.2 2.6c-1.4 2.4-2 2.5-2.2 2.4-.5-.3-.4-1.4-.4-2.1 0-2.3.3-3.2-.7-3.5-.3-.1-.6-.1-1.6-.1-1.2 0-2.3 0-2.9.3-.4.2-.7.6-.5.6.2 0 .6.1.9.5.3.4.3 1.4.3 1.4s.2 2.8-.4 3.1c-.4.2-1-.2-2.2-2.4-.7-1.2-1.2-2.5-1.2-2.5s-.1-.2-.3-.4c-.2-.1-.5-.2-.5-.2H3.1s-.5 0-.7.2c-.2.2 0 .6 0 .6s2.5 5.9 5.4 8.9c2.6 2.7 5 2.5 5 2.5Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        burgerBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const form = document.getElementById("feedbackForm");
+    const nameInput = document.getElementById("nameInput");
+    const emailInput = document.getElementById("emailInput");
+    const messageInput = document.getElementById("messageInput");
+    const formStatus = document.getElementById("formStatus");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name) {
+        formStatus.textContent = "Укажите ваше имя.";
+        formStatus.className = "status err";
+        nameInput.focus();
+        return;
+      }
+
+      if (!email.includes("@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formStatus.textContent = "Введите корректный email (обязателен символ @ и домен).";
+        formStatus.className = "status err";
+        emailInput.focus();
+        return;
+      }
+
+      if (!message) {
+        formStatus.textContent = "Напишите сообщение перед отправкой.";
+        formStatus.className = "status err";
+        messageInput.focus();
+        return;
+      }
+
+      formStatus.textContent = `Спасибо, ${name}! Сообщение проверено и готово к отправке.`;
+      formStatus.className = "status ok";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+
